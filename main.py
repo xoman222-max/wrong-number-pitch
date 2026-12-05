@@ -34,8 +34,15 @@ def main() -> None:
     out_dir = os.path.dirname(OUTPUT_PATH)
     if out_dir:
         os.makedirs(out_dir, exist_ok=True)
-    with open(OUTPUT_PATH, "w", encoding="utf-8", newline="\n") as f:
+    # Atomic write: write to a temp file in the same directory, then
+    # replace, so a reader never sees a half-written pitch. Read the
+    # result back and verify it byte-for-byte before reporting success.
+    tmp_path = OUTPUT_PATH + ".tmp"
+    with open(tmp_path, "w", encoding="utf-8", newline="\n") as f:
         f.write(text)
+    os.replace(tmp_path, OUTPUT_PATH)
+    with open(OUTPUT_PATH, "r", encoding="utf-8", newline="\n") as f:
+        assert f.read() == text, "entry.txt does not match the pitch"
     print(text, end="")
 
 
