@@ -1,0 +1,4 @@
+Name: Wrong Number
+Hook: You answer a phone that rings with calls meant for strangers in other years, and every answer you give rewrites their town.
+Core loop: The phone rings, a stranger gives you thirty seconds of their crisis — a wedding, a heist, a goodbye — and you pick one of three replies before the line cuts out.
+Why replay: Each run draws from 200 strangers, so no two towns end the same, and one caller keeps ringing back across runs, remembering what you told her last time.
